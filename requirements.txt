@@ -1,0 +1,8 @@
+google-generativeai
+python-dotenv
+requests
+flask
+flask-sqlalchemy
+flask-login
+werkzeug
+email_validator

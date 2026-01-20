@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics - Surround Sound</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-[Inter] text-gray-800">
+
+    <nav class="bg-white border-b border-gray-200 px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <h1 class="text-xl font-bold text-gray-900">Analytics</h1>
+            <div class="flex gap-1 bg-gray-100 p-1 rounded-lg">
+                <a href="/"
+                    class="px-3 py-1 text-sm font-medium text-gray-500 rounded-md hover:bg-white hover:shadow-sm">Feed</a>
+                <a href="/crm"
+                    class="px-3 py-1 text-sm font-medium text-gray-500 rounded-md hover:bg-white hover:shadow-sm">CRM</a>
+                <a href="/analytics"
+                    class="px-3 py-1 text-sm font-medium text-gray-900 bg-white shadow-sm rounded-md">Analytics</a>
+            </div>
+        </div>
+        <a href="/logout" class="text-sm font-medium text-red-500">Logout</a>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-10">
+        <div class="grid grid-cols-4 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <p class="text-sm text-gray-500 font-medium uppercase">Total Leads</p>
+                <p class="text-3xl font-bold text-gray-900 mt-2">{{ total }}</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <p class="text-sm text-gray-500 font-medium uppercase">Emails Sent</p>
+                <p class="text-3xl font-bold text-purple-600 mt-2">{{ sent }}</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <p class="text-sm text-gray-500 font-medium uppercase">Conversion Rate</p>
+                <p class="text-3xl font-bold text-blue-600 mt-2">{{ conversion }}%</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <p class="text-sm text-gray-500 font-medium uppercase">Won Deals</p>
+                <p class="text-3xl font-bold text-green-600 mt-2">{{ won }}</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+            <h2 class="text-lg font-semibold mb-6">Lead Acquisition Velocity</h2>
+
+            <div class="flex items-end justify-between h-64 gap-4 px-4 border-b border-gray-200 pb-2">
+                {% for val in chart_data %}
+                <div class="w-full bg-purple-100 rounded-t-md hover:bg-purple-200 transition-colors relative group"
+                    style="--bar-height: {{ val * 3 }}%; height: var(--bar-height);">
+
+                    <span
+                        class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                        {{ val }} Leads
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="flex justify-between mt-2 text-xs text-gray-400 font-medium uppercase">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
